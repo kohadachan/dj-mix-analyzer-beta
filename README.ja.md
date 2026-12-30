@@ -1,267 +1,92 @@
 [English](README.md) | **日本語**
 
-# DJ Mix Analyzer — Beta Test Release
+# DJ Mix Analyzer 0.3.1 Beta
 
-> **ベータ版（テスト公開）**: このリリースは限定的なテスト公開です。
-> フィードバックや不具合報告は [Issue](../../issues) からお願いします。
+プレイ履歴から、よくつなぐ曲や最近使っていない曲を探し、次のセットを組み立てるデスクトップアプリです。取り込みと分析は手元の端末で行います。
 
-DJ Mix Analyzerは、Serato DJ / rekordbox / Traktor のプレイ履歴を読み込み、トラック使用傾向・トランジション分析・セットリスト構築などを行うデスクトップアプリケーションです。[Tauri](https://tauri.app/)（Rust製のデスクトップアプリ開発フレームワーク）を使用して開発しています。
+[リリースノート](https://github.com/kohadachan/dj-mix-analyzer-beta/releases/tag/v0.3.1) ・ [バージョンアップ履歴](CHANGELOG.md) ・ [データの取り扱い](PRIVACY.ja.md) ・ [不具合を報告](https://github.com/kohadachan/dj-mix-analyzer-beta/issues/new?template=bug_report.yml)
 
----
+**旧版をご利用の方へ**　更新前にアプリを終了し、元のデータフォルダ全体とバックアップを保全してください。0.3.1 は別の作業用ライブラリを使います。新版の変更は旧版に自動反映されません。
 
 ## ダウンロード
 
-[Releases ページ](../../releases) から最新版をダウンロードしてください。
+| 対象 | ダウンロードと SHA-256 |
+|---|---|
+| macOS · Apple Silicon | [`DJ_Mix_Analyzer_0.3.1_aarch64.dmg`](https://github.com/kohadachan/dj-mix-analyzer-beta/releases/download/v0.3.1/DJ_Mix_Analyzer_0.3.1_aarch64.dmg) · 8.4 MiB<br>`655d703eb034333a3463778a601b2f388f97f5b2eb5858f4d8dfd6b809490f4e` |
+| Windows x64 · EXE | [`DJ_Mix_Analyzer_0.3.1_x64-setup.exe`](https://github.com/kohadachan/dj-mix-analyzer-beta/releases/download/v0.3.1/DJ_Mix_Analyzer_0.3.1_x64-setup.exe) · 5.0 MiB<br>`c05a741cff49f934def7b9e257088d82a1f659c9808abf2418edbb72a4708f99` |
+| Windows x64 · MSI | [`DJ_Mix_Analyzer_0.3.1_x64_en-US.msi`](https://github.com/kohadachan/dj-mix-analyzer-beta/releases/download/v0.3.1/DJ_Mix_Analyzer_0.3.1_x64_en-US.msi) · 7.1 MiB<br>`09ed1639c806066956d14d7eff715c32b89f9bb2a5c38761779bbd14e94357b9` |
 
-| プラットフォーム | ファイル | 備考 |
-|:---:|:---|:---|
-| **macOS** (Apple Silicon) | `DJ_Mix_Analyzer_0.2.6_aarch64.dmg` | macOS 12以降 |
-| **Windows** (64-bit) | `DJ_Mix_Analyzer_0.2.6_x64-setup.exe` | Windows 10以降（推奨） |
-| **Windows** (64-bit) | `DJ_Mix_Analyzer_0.2.6_x64_en-US.msi` | 企業環境向け |
+Mac は Apple Silicon 用です。Windows x64 は通常 EXE 版、MSI が必要な環境では MSI 版のどちらか一方を選びます。
 
-### ファイル検証（SHA-256）
+Mac 版はアドホック署名で、Developer ID 署名と Apple の公証はありません。Windows 版の EXE と MSI は未署名です。OS が警告を表示する場合があります。SHA-256 は配布ファイルとの一致を確認するための値で、発行元の身元は保証しません。
 
-ダウンロード後、ファイルの整合性を確認できます。
+<details>
+<summary>ダウンロードしたファイルを確認する</summary>
 
-```
-cd409b7377fd47b6923e5fadcf9d9dc8bef3d917b2a4418c723ec51c43d6e97a  DJ_Mix_Analyzer_0.2.6_aarch64.dmg
-c7fbc8e4ab1b69d549fa98df3146b3d353b13235284cb2fe271e03c955ee7fe2  DJ_Mix_Analyzer_0.2.6_x64-setup.exe
-fd02fc9012871aa958ec583fdcfad571571a97b6a1e4666ea92900d16400acab  DJ_Mix_Analyzer_0.2.6_x64_en-US.msi
-```
+macOS のターミナルで次のコマンドを実行します。
 
-**macOS での確認方法:**
 ```bash
-shasum -a 256 ~/Downloads/DJ_Mix_Analyzer_0.2.6_aarch64.dmg
+shasum -a 256 "$HOME/Downloads/DJ_Mix_Analyzer_0.3.1_aarch64.dmg"
 ```
 
-**Windows での確認方法 (PowerShell):**
+Windows の PowerShell では選んだファイルの行だけを実行します。
+
 ```powershell
-Get-FileHash "$env:USERPROFILE\Downloads\DJ_Mix_Analyzer_0.2.6_x64-setup.exe" -Algorithm SHA256
+Get-FileHash "$env:USERPROFILE\Downloads\DJ_Mix_Analyzer_0.3.1_x64-setup.exe" -Algorithm SHA256
+Get-FileHash "$env:USERPROFILE\Downloads\DJ_Mix_Analyzer_0.3.1_x64_en-US.msi" -Algorithm SHA256
 ```
 
----
-
-## インストール方法
-
-### macOS
-
-1. `.dmg` ファイルを開く
-2. 「DJ Mix Analyzer」を「Applications」フォルダにドラッグ
-3. 初回起動時に **「開発元が未確認」** の警告が表示されます
-   - ダイアログ右上の？ボタンをクリック
-   - 「システム設定」→「プライバシーとセキュリティ」→「このまま開く」を選択
-   - または `.app` を右クリック →「開く」→「開く」で起動
-
-> **なぜ警告が出るのか**: Apple Developer Programによるコード署名を行っていないためです。アプリの安全性については後述の「プライバシーと安全性」セクションをご確認ください。
-
-### Windows
-
-1. `.exe` ファイル（NSIS installer）を実行
-2. **Windows SmartScreen** の警告が表示される場合があります:
-   - 「詳細情報」をクリック → 「実行」を選択
-3. インストーラーの指示に従い、インストール完了
-
-> **なぜ警告が出るのか**: Microsoft認証のコード署名証明書を取得していないためです。これはベータ版の個人開発ソフトウェアでは一般的です。
-
-> **確認ポイント**:
-> - ダウンロード元がこのGitHubリポジトリの Releases ページであること
-> - ファイルのSHA-256ハッシュが上記の値と一致すること
-> - ファイルサイズが著しく異なっていないこと（.exe は約3.5MB、.msi は約5MB）
-
-### アンインストール
-
-- **macOS**: `Applications` フォルダから「DJ Mix Analyzer」をゴミ箱に移動。データも削除する場合は `~/Library/Application Support/com.kohadachan.dj-mix-analyzer/` を削除。
-- **Windows**: 「設定」→「アプリ」→「DJ Mix Analyzer」→「アンインストール」。データも削除する場合は `%APPDATA%\com.kohadachan.dj-mix-analyzer\` を削除。
-
----
-
-## 使い方
-
-### 初回起動
-
-アプリを起動すると、空のダッシュボードが表示されます。データを取り込むことで分析が開始できます。
-
-### データ取り込み（Import）
-
-1. 画面上部の **「Library」** タブ → **「Import」** サブタブを選択
-2. アプリ内の **「How to export from your DJ software」** ガイドで、お使いのDJソフトの手順を確認できます
-3. 以下の方法でファイルを取り込みます:
-   - ファイルやフォルダをドロップゾーンに **ドラッグ＆ドロップ**
-   - または **「Browse Folder...」** ボタンからフォルダを選択
-4. 完了後 **「Dashboard」** タブで統計が確認できます
-
-#### Import と Enrich の違い
-
-| | **Import**（セッション取り込み） | **Enrich**（BPM / Key 付与） |
-|:---|:---|:---|
-| **目的** | プレイ履歴（セッション＋トラック）をDBに登録 | 既存トラックにBPM・Key情報を補完 |
-| **データの流れ** | ファイル → 新規セッション＋トラック作成 | ライブラリ → 既存トラックのBPM/Key列を更新 |
-| **操作場所** | Library → Import のドロップゾーン | Library → Import 下部の Enrich セクション |
-
-#### DJソフト別 推奨取り込み手順
-
-各DJソフトウェアで**最も効率的にデータを取り込む方法**をまとめています。
-
-<details>
-<summary>Serato DJ — 2ステップ（Import → Enrich）</summary>
-
-Seratoではプレイ履歴とトラックメタデータが**別々のファイル**に保存されているため、2ステップで取り込みます。
-
-**ステップ1: Import（プレイ履歴の取り込み）**
-
-Serato DJ はプレイするたびにセッションファイル（`.txt`）を自動保存しています。このフォルダをまるごと取り込むのが最も簡単です。
-
-- **Mac**: `~/Music/_Serato_/History/Sessions/`
-- **Windows**: `Music\_Serato_\History\Sessions\`
-
-Sessions フォルダをそのままドラッグ＆ドロップすれば、過去の全セッションを一括インポートできます。
-重複チェック機能があるため、同じフォルダを何度取り込んでも二重登録にはなりません。
-
-> **セッションファイルにはBPM/Key情報が含まれません。** Serato のセッションファイルは曲名・アーティスト・再生時刻・デッキ情報のみを記録しており、BPM や Key は保存されない仕様です。次のステップで補完します。
-
-**ステップ2: Enrich（BPM/Key の補完）**
-
-Serato の内部データベース（`database V2`）には、UIの表示設定に関係なく BPM・Key などのメタデータがすべて保持されています。Enrich 機能はこのデータベースから BPM/Key を読み取り、Import 済みのトラックに自動で付与します。
-
-1. **「Library」** → **「Import」** 下部の Enrich セクション
-2. Serato のライブラリが自動検出されるので、選択して **「Enrich」** を実行
-
-> **CSV エクスポートについて**: Serato の History タブから CSV をエクスポートすることもできますが、CSV に含まれるカラムは**その時点で画面に表示している項目に依存**します（例: Key カラムを表示していなければ CSV にも含まれません）。セッションファイル（`.txt`）+ Enrich の方が確実です。
-
+大文字と小文字を区別せず、上の SHA-256 と全桁を比較します。一致しない場合はインストールを中止してください。
 </details>
 
-<details>
-<summary>rekordbox — 1ステップ（master.db だけでOK）</summary>
+Mac では DMG を開き、アプリを Applications にコピーします。Windows では選んだインストーラーを起動します。OS が起動を制限した場合は警告を確認し、配布元や内容に確信が持てない場合は中止してください。
 
-rekordbox は `master.db` ファイル1つにプレイ履歴もトラックメタデータもすべて格納しているため、**1回のインポートで完結**します。
+## 0.2.6 からの主な変更
 
-1. `master.db` ファイルを探す:
-   - **Mac**: `~/Library/Pioneer/rekordbox/master.db`
-   - **Windows**: `%APPDATA%\Pioneer\rekordbox\master.db`
-2. `master.db` をドラッグ＆ドロップ、または「Browse」で選択
+- **復旧と比較**　旧版の原本を残したまま、移行時点・旧版・新版の差分を確認できます。バックアップは別フォルダへ復元できます。
+- **履歴の見直し**　ファイルごとに結果を確認できます。曲名が空の再生は保留になり、重複候補の除外や同名の別曲の分割を取り消せます。
+- **曲の比較**　Explorer ではキーの色、相性、再生数を見比べられます。`Recorded` は今の曲の直後に流した回数・割合・最終日です。例えば、次の曲が記録された21回のうち14回を占める候補は `14 / 21` と `66.7%` のバーで示します。
+- **一覧の整理**　Generator の結果を7列にまとめ、Progression の Energy を1行にしました。Rediscover の日付選択が説明文に重なる問題を直し、通知の左端の強調線を外しました。
 
-これだけで**プレイ履歴 + BPM + Key + Genre** がすべて取り込まれます。Enrich の実行は不要です。
+## 更新する場合
 
-> **ヒント**: master.db は読み取り専用でアクセスします。rekordbox のデータが変更されることはありません。
+1. **旧版を終了します。** [データの保存場所](PRIVACY.ja.md) で `dj_history.db` と WAL・SHM・journal などの付随ファイルを一緒に保全します。検証用の退避、作業用コピー、一時ファイルのための空き容量を確保します。
+2. **0.3.1 を起動します。** 旧版の移行を案内されたら `Create verified working copy` を選びます。初めて使う方は `Import Sessions` を選ぶと、履歴の取り込み画面へ進めます。
+3. **結果を照合します。** `Settings → General → Library health` で保存先、件数、最終日を確認します。移行時は `Compare libraries` で差分を確認します。両方を編集しても自動統合されません。
+4. **バックアップを作ります。** `Create backup` で退避し、`Restore to new folder` で別フォルダへ復元します。通常起動中は復元しても使用中のデータは切り替わりません。
 
-> **XMLエクスポートについて**: rekordbox の「コレクションをxml形式でエクスポート」で書き出したXMLファイルも読み込めますが、XML にはプレイ履歴（HISTORY）が含まれません。Enrich ソース（BPM/Key補完用）としてのみ使用できます。
+### 0.2.6 へ戻すには
 
-</details>
+0.3.1 を終了し、新しい作業用ライブラリも保管します。[0.2.6 の配布ページ](https://github.com/kohadachan/dj-mix-analyzer-beta/releases/tag/v0.2.6) から元のアプリを入れ直し、元のライブラリを開きます。0.3.1 の `library.db` を旧版の `dj_history.db` に上書きしないでください。
 
-<details>
-<summary>Traktor — 1ステップ（collection.nml だけでOK）</summary>
+## 履歴を取り込む
 
-Traktor も `collection.nml` ファイル1つにプレイ履歴とトラックメタデータが含まれているため、**1回のインポートで完結**します。
+`Library → Import` で実演は `Performance history`、選曲案は `Playlist or plan` を選びます。`Browse Files` または `Browse Folder` を使ってください。フォルダ指定の対象は直下の表示ファイルです。
 
-- **Mac**: `~/Documents/Native Instruments/Traktor X.X.X/collection.nml`
-- **Windows**: `Documents\Native Instruments\Traktor X.X.X\collection.nml`
+| ソフト | 用意するデータ |
+|---|---|
+| Serato DJ | 1回の実演ごとに書き出した CSV または固定幅 TXT。見出し・日付・開始と終了の時刻を残します。Raw Session ファイルは対象外です。 |
+| rekordbox | 日付付きの HISTORY を含む XML、またはファイル名に日付を入れた連番付きのタブ区切り TXT／TSV。履歴名やファイル名には `2025-12-31` のように日付を入れます。対応する履歴入りの `master.db` も読み込めます。 |
+| Traktor | 日付付きの SET と対応するコレクションを含む NML。曲の参照と位置情報を残します。 |
+| Soundiiz | 曲名とアーティストを含む CSV。`Playlist or plan` として取り込み、実演の集計から除外します。 |
 
-collection.nml ファイルをドラッグ＆ドロップ、または「Browse」で選択してください。
-プレイ履歴 + BPM + Key がすべて取り込まれます。
+- 処理を中断した場合は、同じファイルを選び直します。確定済みの分はスキップします。変更されたファイルは `Library → Files` で確認してください。
+- `Files → Held files → Identify plays` で曲名のない再生を確認します。同名の別曲は `Separate play` で分け、必要なら `Undo split` で戻せます。
+- 古い Serato TXT には BPM やキーが入っていないことがあります。`Fill missing BPM and keys` から候補を確認して `Use listed sources` を押すか、`Choose metadata files` で選ぶと補完が始まります。既存の値は維持します。
 
-</details>
+## 分析とセット作成
 
-#### まとめ: アプリ別の取り込みフロー
+- **Analyze**　`Include legacy` は旧版の由来未確認の履歴も含み、`Confirmed only` は新版で実演として登録した履歴に限定します。`Transitions` で実際に隣り合った曲、`Progression` で曲順とエネルギー、`Rediscover` で以前よく使った曲を確認できます。
+- **Build**　`Explorer` で次の曲を選び、`Generator` で指定条件に沿ったセットを作成します。指定曲数に届かない場合は部分結果です。遷移の根拠は `Saved` に残ります。保存の応答が途切れたときは `Retry save` または `Confirm receipt` を選びます。
+- **書き出し**　`Build → Saved` から Soundiiz CSV、Markdown、rekordbox XML、Traktor NML を選べます。プレビューで件数とファイル名を確認します。同名ファイルは上書きしません。
+- **Settings**　`General` でキー表記やライブラリの状態を確認し、`Tags` でコメント内のタグとエネルギーなどの対応を設定します。
 
-| DJソフト | 手順 | Import ソース | Enrich 必要？ |
-|:---|:---|:---|:---:|
-| **Serato DJ** | 2ステップ | `Sessions/` フォルダ → Enrich | **必要** |
-| **rekordbox** | 1ステップ | `master.db` | 不要 |
-| **Traktor** | 1ステップ | `collection.nml` | 不要 |
+## 制限事項と報告
 
-### BPM / Key の付与（Enrich）
-
-Import済みのトラックにBPM・Key情報を補完する機能です。主に **Serato ユーザー**が使用します（rekordbox / Traktor は Import 時に自動取得されます）。
-
-1. **「Library」** タブ → **「Import」** サブタブ下部の **Enrich** セクション
-2. DJソフトウェアのライブラリが自動検出されます（検出されない場合は「Add Source...」で手動指定）
-3. 検出されたソースを選択して **「Enrich」** を実行
-
-| ソース | Enrich対象データ | 備考 |
-|:---|:---|:---|
-| **Serato** `_Serato_/` | BPM, Key | database V2 + streaming Metadata |
-| **rekordbox** `master.db` | BPM, Key | Import時に取得済みなら不要 |
-| **rekordbox** XML | BPM, Key | master.db がない場合のフォールバック |
-| **Traktor** `collection.nml` | BPM, Key | Import時に取得済みなら不要 |
-
-### 主な機能
-
-| タブ | 内容 |
-|:---|:---|
-| **Dashboard** | トラック数、セッション数、Top Tracks/Artists、曜日・時間帯分析 |
-| **Tracks** | 全トラック一覧（Key・BPM・Tag フィルタ、インライン詳細展開、表示件数切替） |
-| **Transitions** | トランジション統計、Top Pairs、N-Track Chains、Artist Transitions、Deck Analysis |
-| **Insights** | Hub Tracks、Entropy Map、Bridge Tracks、Set Diversity、Escape Routes |
-| **Flow** | 指定トラックの前後遷移を可視化 |
-| **Network** | トランジションネットワークグラフ（ノード内に Key・BPM 表示） |
-| **Progression** | セッションごとの BPM・Key 変化分析 |
-| **Escapes** | 定番遷移からの脱出候補提案（トラック検索対応） |
-| **Rediscover** | 最近使っていないが以前よく使った曲の再発見 |
-| **Explorer** | セットリスト手動構築（次トラック候補をリアルタイム提案） |
-| **Generator** | 遷移実績に基づくセットリスト自動生成 |
-| **Setlists** | 保存済みセットリストの管理・CSV出力 |
-| **Settings** | Key表記（Camelot/Musical）、フォントサイズ、テーマ、エクスポート先 |
-
----
-
-## プライバシーと安全性
-
-以下はソースコードの実装に基づく事実です。
-
-### 外部通信
-
-**このアプリはインターネット通信を一切行いません。**
-
-- HTTPクライアントライブラリ（reqwest, hyper等）を含んでいません
-- フロントエンドからの外部URL接続はCSP（Content Security Policy）で制限されています
-- Tauri の権限設定（capabilities）でネットワークAPIは許可されていません
-
-### テレメトリ・分析
-
-**使用状況の収集、クラッシュレポート、分析用トラッキングは一切行いません。**
-
-### ファイルアクセス
-
-- **読み取り**: ユーザーがファイルダイアログで明示的に選択したDJソフトウェアのファイルのみ
-- **書き込み**: アプリデータフォルダ内のSQLiteデータベース（`dj_history.db`）と、ユーザーが指定したエクスポート先へのCSVファイルのみ
-- **既存ファイルの改変**: DJソフトウェアの元ファイルを変更・削除することはありません（読み取り専用）
-
-### BPM/Key Enrich 時の自動検出について
-
-Enrichソース検出時に、以下のディレクトリの存在を確認します（ファイル内容の読み取りは行いません）:
-
-- **macOS**: `/Volumes/` 配下の外部ドライブ
-- **Windows**: D: 〜 Z: ドライブ
-
-これはDJソフトウェアのライブラリフォルダを検出する目的のみで使用されます。ユーザーが「Enrich」を実行するまで、検出されたファイルの読み取りは行われません。
-
-### データ保存場所
-
-全データはローカルに保存されます:
-
-| OS | パス |
-|:---|:---|
-| macOS | `~/Library/Application Support/com.kohadachan.dj-mix-analyzer/` |
-| Windows | `%APPDATA%\com.kohadachan.dj-mix-analyzer\` |
-
-詳細は [PRIVACY.ja.md](PRIVACY.ja.md) をご覧ください。
-
----
-
-## 既知の制限事項
-
-- macOS Intel版のビルドは提供していません（Apple Silicon のみ）
-- コード署名されていないため、OS の警告が表示されます
-- Serato セッションファイル（.txt）にはBPM/Key情報が含まれないため、Enrich機能でSeratoのDBから補完する必要があります
-- Serato 4.0.x の CSV エクスポートからは BPM・Key を直接取得できます（日本語ロケールにも対応）
-- ベータ版のため、予期しない動作がある可能性があります
-
-## フィードバック
-
-バグ報告や機能リクエストは [Issue](../../issues) からお願いします。
-バグ報告の際は [テンプレート](../../issues/new?template=bug_report.yml) をご利用ください。
-
----
+- ベータ版です。XML／NML の書き出しはメタデータ参照用で、音源の場所は含みません。外部の DJ ソフトで実曲を解決して再生できるかは未確認です。
+- Windows では仮想環境で EXE と MSI の両方を使い、旧版からの更新と旧版の再インストールを確認しました。物理 PC での動作と、VoiceOver・Narrator による一連の操作は未確認です。
+- 機材間では履歴の書き出しファイルだけを同期します。動作中の DB をクラウドや共有フォルダで同期しないでください。原本の再取り込みだけでは設定や保存済みセットなどは復元できません。
+- [不具合報告](https://github.com/kohadachan/dj-mix-analyzer-beta/issues/new?template=bug_report.yml) は公開されます。DB や履歴原本を添付せず、画像やメッセージに含まれるパス、曲名、コメントは伏せてください。
 
 ## 免責事項
 
@@ -273,6 +98,3 @@ Enrichソース検出時に、以下のディレクトリの存在を確認し�
 
 All rights reserved. このソフトウェアのソースコードは非公開です。
 本リポジトリで配布されるインストーラーは、個人利用目的でのみ使用できます。
-
-
-

@@ -9,6 +9,9 @@ body:
         Thank you for reporting a bug! Please fill in the fields below as much as possible.
         不具合のご報告ありがとうございます。以下の項目をできる範囲で記入してください。
 
+        Issues are public. Keep databases, backups and original histories private. Redact personal paths, track names and comments from messages and screenshots.
+        投稿は公開されます。DB、バックアップ、履歴原本は添付せず、メッセージや画像から個人のパス・曲名・コメントを伏せてください。
+
   - type: dropdown
     id: os
     attributes:
@@ -25,8 +28,8 @@ body:
     id: version
     attributes:
       label: App Version / アプリバージョン
-      description: "Check in Settings tab or installer filename / Settings タブまたはインストーラーのファイル名で確認できます"
-      placeholder: "0.2.5"
+      description: "See Settings → General → Library health or the installer name / Settings → General → Library health または配布ファイル名で確認できます"
+      placeholder: "0.3.1"
     validations:
       required: true
 
@@ -47,8 +50,8 @@ body:
       label: Bug Description / 不具合の内容
       description: Describe what happened / 何が起きたかを具体的に記載してください
       placeholder: |
-        e.g.: When importing Serato session files, the progress bar stopped midway and an error appeared.
-        例: Seratoのセッションファイルをインポートしようとしたら、プログレスバーが途中で止まりエラーが表示された
+        The progress bar stopped while importing a Serato CSV export.
+        Serato の CSV 履歴を取り込む途中で進捗表示が止まりました。
     validations:
       required: true
 
@@ -59,7 +62,7 @@ body:
       description: How to reproduce the bug / 不具合を再現するための手順を記載してください
       placeholder: |
         1. Go to Library > Import
-        2. Select the session folder via "Browse Folder..."
+        2. Select the history folder with "Browse Folder"
         3. ...
     validations:
       required: false
@@ -76,7 +79,7 @@ body:
     id: actual
     attributes:
       label: Actual Behavior / 実際の動作
-      description: What actually happened (include error messages if any) / 実際に何が起きたか（エラーメッセージがあればそのまま記載）
+      description: What happened, with sensitive details removed / 実際の結果やエラーの内容から個人情報を除いて記載してください
     validations:
       required: false
 
